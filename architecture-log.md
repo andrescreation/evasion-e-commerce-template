@@ -1,5 +1,19 @@
 # Architecture & Security Execution Ledger — `evasion-e-commerce-template`
 
+## [2026-11-28] Vercel Production & CI/CD Hardening, Personal Branding (`Andre`), Malware Gate & E2E Verification
+- **What Was Implemented:**
+  - Locked `/mandatory.md`, `/.agents/`, `/.github/`, `/scripts/`, `/.safe-install-allowlist`, and `/vercel.json` to `@andrescreation1` (`andrescreation1@gmail.com`) in `.github/CODEOWNERS`.
+  - Hardened `.gitignore` to block `.vscode/`, `.idea/`, `*.bat`, `*.cmd`, `*.ps1`, `*.vbs`, `*.exe`, `*.dll`, `*.scr`, `*.msi`, `*.com`, `*.pif`, `.env*` (except `!.env.example`), and `.vercel`.
+  - Established signed baseline commit on `main` and switched active feature work to branch `andre`.
+  - Updated site metadata (`app/layout.tsx`) and footer attribution (`components/sections/footer-section.tsx`) to **Andre** with visible `andrescreation1@gmail.com` email and `mailto:andrescreation1@gmail.com` links.
+  - Created executable anti-malware, anti-obfuscation, and anti-injection scanner `scripts/check-malicious-code.sh` and eliminated `dangerouslySetInnerHTML` in `components/ui/chart.tsx` using native React 19 `<style>{cssContent}</style>`.
+  - Added `vercel.json` with strict production HTTP security headers (`Strict-Transport-Security`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy`) and `.github/workflows/vercel-ci.yml` enforcing the malware gate, forbidden tracked-file check, frozen lockfile install, strict `tsc --noEmit`, and `CI=true pnpm run build`.
+  - Enabled `typescript: { ignoreBuildErrors: false }` in `next.config.mjs`, verified zero TypeScript errors, passed both `CI=false` and `CI=true` production builds, and verified live E2E rendering on `http://localhost:3104` + 27/27 Pre-Launch Security Audit.
+- **Why:**
+  - To guarantee enterprise-grade supply-chain defense, strict type safety, security headers, personal portfolio attribution for Andre, and automated CI/CD validation prior to GitHub PR and Vercel production deployment.
+- **Operational Trade-Offs:**
+  - Enforces zero-tolerance CI checks (`ignoreBuildErrors: false` and `scripts/check-malicious-code.sh`) on every push and PR to `andre` and `main`.
+
 ## [2026-11-22] Repository Hardening, De-Branding & Standalone Showcase Initialization
 - **What Was Implemented:**
   - Enforced Rule 0 governance by adding `mandatory.md`, `.github/CODEOWNERS` (locked to `@andrescreation1` / `andrescreation1@gmail.com`), and `.gitignore`.

@@ -7,8 +7,10 @@ import './globals.css'
 const inter = Inter({ subsets: ["latin"], variable: '--font-inter' });
 
 export const metadata: Metadata = {
-  title: 'VILDMARK | Go Further',
-  description: 'High-performance outdoor gear engineered for the modern explorer. Lightweight, durable, adventure-ready.',
+  title: 'EVASION | Engineered by Andre',
+  description: 'High-performance outdoor gear engineered for the modern explorer by Andre. Lightweight, durable, adventure-ready.',
+  authors: [{ name: 'Andre', url: 'mailto:andrescreation1@gmail.com' }],
+  creator: 'Andre',
   icons: {
     icon: [
       {
